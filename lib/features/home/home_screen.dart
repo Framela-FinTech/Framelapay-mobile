@@ -402,7 +402,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              AppIcon(icon, color: color, size: 26),
+              AppIcon(icon, color: color, size: 20),
               const SizedBox(height: 10),
               Text(label,
                   textAlign: TextAlign.center,

@@ -72,7 +72,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             Navigator.pushNamed(context, AppRoutes.referral);
             break;
           case NotificationType.system:
-            Navigator.pushNamed(context, AppRoutes.helpSupport);
+            Navigator.pushNamed(context, AppRoutes.notificationMessage);
             break;
         }
       },

@@ -22,6 +22,15 @@ import '../../features/kyc/kyc_status_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/home/quick_actions_screen.dart';
 import '../../features/home/notifications_screen.dart';
+import '../../features/restriction/notification_message_screen.dart';
+import '../../features/restriction/account_restricted_screen.dart';
+import '../../features/restriction/funds_status_screen.dart';
+import '../../features/restriction/account_terminated_screen.dart';
+import '../../features/restriction/submit_information_screen.dart';
+import '../../features/restriction/information_submitted_screen.dart';
+import '../../features/restriction/review_status_screen.dart';
+import '../../features/restriction/withdraw_available_funds_screen.dart';
+import '../../features/restriction/withdraw_flow_screens.dart';
 import '../../features/activity/activity_screen.dart';
 import '../../features/wallet/wallet_tab_screen.dart';
 import '../../features/wallet/add_money_select_wallet_screen.dart';
@@ -317,6 +326,22 @@ class AppRoutes {
 
   static const convertSelectWallet = '/convert-select-wallet';
   static const convertFunds = '/convert-funds';
+
+  // Restriction, Appeal & Withdraw Available Funds.
+  static const notificationMessage = '/restriction/message';
+  static const accountRestricted = '/restriction/account-restricted';
+  static const fundsStatus = '/restriction/funds-status';
+  static const accountTerminated = '/restriction/account-terminated';
+  static const submitInformation = '/restriction/submit-information';
+  static const informationSubmitted = '/restriction/information-submitted';
+  static const reviewStatus = '/restriction/review-status';
+  static const withdrawAvailableFunds = '/restriction/withdraw-available';
+  static const withdrawAddBank = '/restriction/withdraw-add-bank';
+  static const withdrawConfirmBank = '/restriction/withdraw-confirm-bank';
+  static const withdrawAmount = '/restriction/withdraw-amount';
+  static const withdrawReview = '/restriction/withdraw-review';
+  static const withdrawSuccess = '/restriction/withdraw-success';
+  static const withdrawReceipt = '/restriction/withdraw-receipt';
   static const conversionCompleted = '/conversion-completed';
   static const conversionReceipt = '/conversion-receipt';
 
@@ -741,6 +766,48 @@ class AppRoutes {
       case conversionReceipt:
         return _page(ConversionReceiptScreen(
             result: settings.arguments as ConversionResult));
+
+      case notificationMessage:
+        return _page(const NotificationMessageScreen());
+
+      case accountRestricted:
+        return _page(const AccountRestrictedScreen());
+
+      case fundsStatus:
+        return _page(const FundsStatusScreen());
+
+      case accountTerminated:
+        return _page(const AccountTerminatedScreen());
+
+      case submitInformation:
+        return _page(const SubmitInformationScreen());
+
+      case informationSubmitted:
+        return _page(const InformationSubmittedScreen());
+
+      case reviewStatus:
+        return _page(const ReviewStatusScreen());
+
+      case withdrawAvailableFunds:
+        return _page(const WithdrawAvailableFundsScreen());
+
+      case withdrawAddBank:
+        return _page(const WithdrawAddBankScreen());
+
+      case withdrawConfirmBank:
+        return _page(const WithdrawConfirmBankScreen());
+
+      case withdrawAmount:
+        return _page(const WithdrawAmountScreen());
+
+      case withdrawReview:
+        return _page(const WithdrawReviewScreen());
+
+      case withdrawSuccess:
+        return _page(const WithdrawSuccessScreen());
+
+      case withdrawReceipt:
+        return _page(const WithdrawReceiptScreen());
 
       default:
         return _page(Scaffold(

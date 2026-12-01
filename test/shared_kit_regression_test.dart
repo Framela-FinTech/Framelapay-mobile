@@ -17,6 +17,15 @@ import 'package:framela/core/theme/app_theme.dart';
 import 'package:framela/data/models/currency_wallet.dart';
 import 'package:framela/data/models/fiat_beneficiary.dart';
 import 'package:framela/features/profile/beneficiaries/add_beneficiary_screen.dart';
+import 'package:framela/features/restriction/notification_message_screen.dart';
+import 'package:framela/features/restriction/account_restricted_screen.dart';
+import 'package:framela/features/restriction/funds_status_screen.dart';
+import 'package:framela/features/restriction/account_terminated_screen.dart';
+import 'package:framela/features/restriction/submit_information_screen.dart';
+import 'package:framela/features/restriction/information_submitted_screen.dart';
+import 'package:framela/features/restriction/review_status_screen.dart';
+import 'package:framela/features/restriction/withdraw_available_funds_screen.dart';
+import 'package:framela/features/restriction/withdraw_flow_screens.dart';
 import 'package:framela/features/profile/beneficiaries/beneficiaries_list_screen.dart';
 import 'package:framela/features/profile/beneficiaries/beneficiary_details_screen.dart';
 import 'package:framela/features/profile/beneficiaries/beneficiary_removed_screen.dart';
@@ -291,6 +300,20 @@ void main() {
         const CorrectionRequestSubmittedScreen(request: _correctionRequest),
     'Correction Request Status':
         const CorrectionRequestStatusScreen(request: _correctionRequest),
+    'Notification Message': const NotificationMessageScreen(),
+    'Account Restricted': const AccountRestrictedScreen(),
+    'Funds Status': const FundsStatusScreen(),
+    'Account Terminated': const AccountTerminatedScreen(),
+    'Submit Information': const SubmitInformationScreen(),
+    'Information Submitted': const InformationSubmittedScreen(),
+    'Review Status': const ReviewStatusScreen(),
+    'Withdraw Available Funds': const WithdrawAvailableFundsScreen(),
+    'Withdraw Add Bank': const WithdrawAddBankScreen(),
+    'Withdraw Confirm Bank': const WithdrawConfirmBankScreen(),
+    'Withdraw Amount': const WithdrawAmountScreen(),
+    'Withdraw Review': const WithdrawReviewScreen(),
+    'Withdraw Success': const WithdrawSuccessScreen(),
+    'Withdraw Receipt': const WithdrawReceiptScreen(),
   };
 
   screens.forEach((name, screen) {
