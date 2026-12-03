@@ -17,6 +17,8 @@ import 'package:framela/core/theme/app_theme.dart';
 import 'package:framela/data/models/currency_wallet.dart';
 import 'package:framela/data/models/fiat_beneficiary.dart';
 import 'package:framela/features/profile/beneficiaries/add_beneficiary_screen.dart';
+import 'package:framela/features/auth/forgot_password_screens.dart';
+import 'package:framela/features/profile/security/transaction_pin_screens.dart';
 import 'package:framela/features/restriction/notification_message_screen.dart';
 import 'package:framela/features/restriction/account_restricted_screen.dart';
 import 'package:framela/features/restriction/funds_status_screen.dart';
@@ -314,6 +316,13 @@ void main() {
     'Withdraw Review': const WithdrawReviewScreen(),
     'Withdraw Success': const WithdrawSuccessScreen(),
     'Withdraw Receipt': const WithdrawReceiptScreen(),
+    'Forgot Password OTP': const ForgotPasswordOtpScreen(),
+    'Forgot Reset Password': const ForgotResetPasswordScreen(),
+    'Forgot Password Success': const ForgotPasswordSuccessScreen(),
+    'Transaction PIN Hub': const TransactionPinHubScreen(),
+    'Change Transaction PIN': const ChangeTransactionPinScreen(),
+    'Reset Transaction PIN': const ResetTransactionPinScreen(),
+    'Transaction PIN Updated': const TransactionPinUpdatedScreen(),
   };
 
   screens.forEach((name, screen) {
