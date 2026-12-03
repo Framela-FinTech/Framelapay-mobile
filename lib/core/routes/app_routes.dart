@@ -45,7 +45,6 @@ import '../../features/wallet/add_money_success_screen.dart';
 import '../../features/wallet/receive_money_screen.dart';
 import '../../features/wallet/receive_details_screen.dart';
 import '../../features/profile/profile_screen.dart';
-import '../../features/profile/widgets/profile_placeholder_screen.dart';
 import '../../features/profile/settings/settings_screen.dart';
 import '../../features/profile/settings/appearance_screen.dart';
 import '../../features/profile/settings/notifications_settings_screen.dart';
