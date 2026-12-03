@@ -11,6 +11,7 @@ import '../../features/auth/phone_verification_screen.dart';
 import '../../features/auth/create_password_screen.dart';
 import '../../features/auth/forgot_password_screens.dart';
 import '../../features/profile/security/transaction_pin_screens.dart';
+import '../../features/profile/help/help_support_screens.dart';
 import '../../features/biometrics/biometrics_setup_screen.dart';
 import '../../features/biometrics/fingerprint_capture_screen.dart';
 import '../../features/biometrics/biometrics_success_screen.dart';
@@ -354,6 +355,11 @@ class AppRoutes {
   static const changeTransactionPin = '/security/transaction-pin/change';
   static const resetTransactionPin = '/security/transaction-pin/reset';
   static const transactionPinUpdated = '/security/transaction-pin/updated';
+
+  // Help & Support flow.
+  static const liveSupportChat = '/help/live-support';
+  static const submitSupportTicket = '/help/submit-ticket';
+  static const supportTicketSubmitted = '/help/ticket-submitted';
   static const conversionCompleted = '/conversion-completed';
   static const conversionReceipt = '/conversion-receipt';
 
@@ -508,7 +514,13 @@ class AppRoutes {
       case referral:
         return _page(const ReferralScreen());
       case helpSupport:
-        return _page(const HelpSupportScreen());
+        return _page(const HelpSupportHubScreen());
+      case liveSupportChat:
+        return _page(const LiveSupportChatScreen());
+      case submitSupportTicket:
+        return _page(const SubmitSupportTicketScreen());
+      case supportTicketSubmitted:
+        return _page(const SupportTicketSubmittedScreen());
       case helpCentre:
         return _page(const HelpCentreScreen());
       case helpArticle:
