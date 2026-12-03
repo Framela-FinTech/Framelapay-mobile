@@ -18,6 +18,7 @@ import 'package:framela/data/models/currency_wallet.dart';
 import 'package:framela/data/models/fiat_beneficiary.dart';
 import 'package:framela/features/profile/beneficiaries/add_beneficiary_screen.dart';
 import 'package:framela/features/auth/forgot_password_screens.dart';
+import 'package:framela/features/auth/login_screen.dart';
 import 'package:framela/features/profile/security/transaction_pin_screens.dart';
 import 'package:framela/features/profile/help/help_support_screens.dart';
 import 'package:framela/features/restriction/notification_message_screen.dart';
@@ -328,6 +329,8 @@ void main() {
     'Live Support Chat': const LiveSupportChatScreen(),
     'Submit Support Ticket': const SubmitSupportTicketScreen(),
     'Support Ticket Submitted': const SupportTicketSubmittedScreen(),
+    'Login Screen': const LoginScreen(),
+    'Enter Login Passcode': const EnterLoginPasscodeScreen(),
   };
 
   screens.forEach((name, screen) {

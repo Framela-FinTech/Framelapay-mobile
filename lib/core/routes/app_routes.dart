@@ -10,6 +10,7 @@ import '../../features/auth/create_account_screen.dart';
 import '../../features/auth/phone_verification_screen.dart';
 import '../../features/auth/create_password_screen.dart';
 import '../../features/auth/forgot_password_screens.dart';
+import '../../features/auth/login_screen.dart' as auth_login;
 import '../../features/profile/security/transaction_pin_screens.dart';
 import '../../features/profile/help/help_support_screens.dart';
 import '../../features/biometrics/biometrics_setup_screen.dart';
@@ -350,6 +351,7 @@ class AppRoutes {
   static const forgotPasswordOtp = '/auth/forgot-password-otp';
   static const forgotResetPassword = '/auth/forgot-reset-password';
   static const forgotPasswordSuccess = '/auth/forgot-password-success';
+  static const enterLoginPasscode = '/auth/enter-login-passcode';
 
   // Transaction PIN flow.
   static const changeTransactionPin = '/security/transaction-pin/change';
@@ -554,7 +556,7 @@ class AppRoutes {
       case signOut:
         return _page(const SignOutScreen());
       case login:
-        return _page(const LoginScreen());
+        return _page(const auth_login.LoginScreen());
       // Temporary placeholders — repointed when each sub-flow is built.
       case changePhoto:
         return _page(const ChangeProfilePhotoScreen());
@@ -629,7 +631,7 @@ class AppRoutes {
       case createNewPassword:
         return _page(const CreateNewPasswordScreen());
       case transactionPin:
-        return _page(const ProfilePlaceholderScreen(title: 'Transaction PIN'));
+        return _page(const TransactionPinHubScreen());
       case trustedDevices:
         return _page(const TrustedDevicesScreen());
       case deviceDetails:
@@ -841,6 +843,9 @@ class AppRoutes {
 
       case forgotPasswordSuccess:
         return _page(const ForgotPasswordSuccessScreen());
+
+      case enterLoginPasscode:
+        return _page(const auth_login.EnterLoginPasscodeScreen());
 
       case changeTransactionPin:
         return _page(const ChangeTransactionPinScreen());

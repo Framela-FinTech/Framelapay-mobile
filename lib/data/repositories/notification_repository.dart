@@ -10,6 +10,20 @@ class MockNotificationRepository implements NotificationRepository {
     await Future.delayed(const Duration(milliseconds: 300));
     return const [
       NotificationItem(
+        title: 'Account needs attention',
+        message: 'Please review the information we need from you.',
+        time: '7 October 2026 · Unread',
+        type: NotificationType.system,
+        isRead: false,
+      ),
+      NotificationItem(
+        title: 'Funds temporarily unavailable',
+        message: 'View fund availability and case information.',
+        time: '3 October 2026 · Unread',
+        type: NotificationType.system,
+        isRead: false,
+      ),
+      NotificationItem(
         title: 'Transfer completed',
         message: 'You sent 250 USDC to Cynthia Nkechi.',
         time: '2m ago',
