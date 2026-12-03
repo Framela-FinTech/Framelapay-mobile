@@ -10,6 +10,7 @@ import '../../features/auth/create_account_screen.dart';
 import '../../features/auth/phone_verification_screen.dart';
 import '../../features/auth/create_password_screen.dart';
 import '../../features/auth/forgot_password_screens.dart';
+import '../../features/profile/security/transaction_pin_screens.dart';
 import '../../features/biometrics/biometrics_setup_screen.dart';
 import '../../features/biometrics/fingerprint_capture_screen.dart';
 import '../../features/biometrics/biometrics_success_screen.dart';
@@ -348,6 +349,11 @@ class AppRoutes {
   static const forgotPasswordOtp = '/auth/forgot-password-otp';
   static const forgotResetPassword = '/auth/forgot-reset-password';
   static const forgotPasswordSuccess = '/auth/forgot-password-success';
+
+  // Transaction PIN flow.
+  static const changeTransactionPin = '/security/transaction-pin/change';
+  static const resetTransactionPin = '/security/transaction-pin/reset';
+  static const transactionPinUpdated = '/security/transaction-pin/updated';
   static const conversionCompleted = '/conversion-completed';
   static const conversionReceipt = '/conversion-receipt';
 
@@ -823,6 +829,15 @@ class AppRoutes {
 
       case forgotPasswordSuccess:
         return _page(const ForgotPasswordSuccessScreen());
+
+      case changeTransactionPin:
+        return _page(const ChangeTransactionPinScreen());
+
+      case resetTransactionPin:
+        return _page(const ResetTransactionPinScreen());
+
+      case transactionPinUpdated:
+        return _page(const TransactionPinUpdatedScreen());
 
       default:
         return _page(Scaffold(
