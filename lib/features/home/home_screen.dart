@@ -121,7 +121,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   radius: 24,
                   backgroundColor: AppColors.inputFill,
                   child: AppIcon('folder-user',
-                      color: AppColors.primaryDark, size: 26),
+                      color: AppColors.primaryDark, size: 20),
                 ),
               ),
               const SizedBox(width: 12),
@@ -589,7 +589,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 color: AppColors.white.withOpacity(0.3),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const AppIcon('gift', color: AppColors.white, size: 26),
+              child: const AppIcon('gift', color: AppColors.white, size: 22),
             ),
             const SizedBox(width: 12),
             const Expanded(
