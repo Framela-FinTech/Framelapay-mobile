@@ -15,6 +15,9 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   final _lastNameController = TextEditingController();
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
+  String _country = 'Nigeria';
+
+  static const _countries = ['Nigeria', 'United Kingdom', 'United States', 'Germany', 'Ukraine'];
 
   @override
   void dispose() {
@@ -48,6 +51,21 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                 'Join thousands of users who send money across borders with speed, security and ease.',
                 style: TextStyle(color: AppColors.primaryDark, fontSize: 14),
               ),
+              const SizedBox(height: 12),
+              Center(
+                child: TextButton(
+                  onPressed: () =>
+                      Navigator.pushNamed(context, AppRoutes.helpSupport),
+                  child: const Text(
+                    'Need help? Contact Support',
+                    style: TextStyle(
+                      color: AppColors.primary50,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
               const SizedBox(height: 24),
               TextField(
                 controller: _firstNameController,
@@ -74,6 +92,32 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                 decoration: const InputDecoration(
                   prefixText: '+1  ',
                   hintText: 'Enter Phone Number',
+                ),
+              ),
+              const SizedBox(height: 14),
+              DropdownButtonFormField<String>(
+                initialValue: _country,
+                decoration: const InputDecoration(labelText: 'Country of Residence'),
+                items: _countries
+                    .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                    .toList(),
+                onChanged: (v) {
+                  if (v != null) setState(() => _country = v);
+                },
+              ),
+              const SizedBox(height: 12),
+              Center(
+                child: TextButton(
+                  onPressed: () =>
+                      Navigator.pushNamed(context, AppRoutes.helpSupport),
+                  child: const Text(
+                    'Need help? Contact Support',
+                    style: TextStyle(
+                      color: AppColors.primary50,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(height: 24),
@@ -128,7 +172,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               Center(
                 child: GestureDetector(
                   onTap: () => Navigator.pushReplacementNamed(
-                      context, AppRoutes.welcome),
+                      context, AppRoutes.login),
                   child: RichText(
                     text: const TextSpan(
                       style:
@@ -143,6 +187,21 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                           ),
                         ),
                       ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Center(
+                child: TextButton(
+                  onPressed: () =>
+                      Navigator.pushNamed(context, AppRoutes.helpSupport),
+                  child: const Text(
+                    'Need help? Contact Support',
+                    style: TextStyle(
+                      color: AppColors.primary50,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
