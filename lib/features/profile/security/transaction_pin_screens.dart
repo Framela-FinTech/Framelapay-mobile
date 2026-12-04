@@ -223,9 +223,11 @@ class ResetTransactionPinScreen extends StatelessWidget {
               const Spacer(),
               PrimaryButton(
                 'Send Verification Code',
-                onPressed: () => Navigator.pushNamed(
+                onPressed: () => Navigator.push(
                   context,
-                  AppRoutes.transactionPinUpdated,
+                  MaterialPageRoute(
+                    builder: (_) => const _CreateNewPinScreen(),
+                  ),
                 ),
               ),
             ],
@@ -298,6 +300,70 @@ class TransactionPinUpdatedScreen extends StatelessWidget {
                   (route) =>
                       route.settings.name == AppRoutes.securityHome ||
                       route.isFirst,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CreateNewPinScreen extends StatefulWidget {
+  const _CreateNewPinScreen();
+
+  @override
+  State<_CreateNewPinScreen> createState() => _CreateNewPinScreenState();
+}
+
+class _CreateNewPinScreenState extends State<_CreateNewPinScreen> {
+  final _newController = TextEditingController();
+  final _confirmController = TextEditingController();
+
+  @override
+  void dispose() {
+    _newController.dispose();
+    _confirmController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.pageGrey,
+      appBar: AppBar(
+        backgroundColor: AppColors.white,
+        elevation: 0,
+        leading: const BackButton(color: AppColors.primaryDark),
+        title: const Text(
+          'Create New PIN',
+          style: TextStyle(
+            color: AppColors.primaryDark,
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const _PinFieldLabel('New PIN'),
+              const SizedBox(height: 6),
+              _PinInput(controller: _newController),
+              const SizedBox(height: 14),
+              const _PinFieldLabel('Confirm New PIN'),
+              const SizedBox(height: 6),
+              _PinInput(controller: _confirmController),
+              const Spacer(),
+              PrimaryButton(
+                'Save New PIN',
+                onPressed: () => Navigator.pushNamed(
+                  context,
+                  AppRoutes.transactionPinUpdated,
                 ),
               ),
             ],

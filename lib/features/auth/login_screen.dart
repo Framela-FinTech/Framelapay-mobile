@@ -18,9 +18,7 @@ class LoginScreen extends StatelessWidget {
               const Spacer(),
               const CircleAvatar(
                 radius: 34,
-                backgroundColor: Color(0xFFEAF2FF),
-                child: Icon(Icons.person_outline_rounded,
-                    color: AppColors.primaryDark, size: 32),
+                backgroundImage: AssetImage('assets/images/cynthia_avatar.png'),
               ),
               const SizedBox(height: 16),
               const Text(
@@ -148,9 +146,7 @@ class _EnterLoginPasscodeScreenState extends State<EnterLoginPasscodeScreen> {
             children: [
               const CircleAvatar(
                 radius: 28,
-                backgroundColor: Color(0xFFEAF2FF),
-                child: Icon(Icons.person_outline_rounded,
-                    color: AppColors.primaryDark, size: 26),
+                backgroundImage: AssetImage('assets/images/cynthia_avatar.png'),
               ),
               const SizedBox(height: 12),
               const Text(
