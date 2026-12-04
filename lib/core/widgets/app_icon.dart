@@ -34,27 +34,15 @@ class AppIcon extends StatelessWidget {
 
   /// `<name>-<style>` keys for the SVGs actually present in assets/icons/.
   /// Extend this as more icons are exported from Figma.
-  static const Set<String> _exportedAssets = {
-    'home-linear',
-    'wallet-bold',
-    'folder-user-linear',
-    'folder-user-bold',
-    'bell-linear',
-    'bell-bold',
-    'eye-linear',
-    'eye-bold',
-    'eye-slash-linear',
-    'arrow-up-linear',
-    'bank-linear',
-  };
+  static const Set<String> _exportedAssets = {};
 
   /// Material fallbacks (outline) for every mapped slot.
   static const Map<String, IconData> _fallbackLinear = {
     'home': Icons.home_outlined,
-    'send': Icons.send_outlined,
+    'send': Icons.near_me_outlined,
     'activity': Icons.access_time, // clock/history — bottom-nav Activity tab
     'wallet': Icons.account_balance_wallet_outlined,
-    'folder-user': Icons.person_outline, // stand-in: no plain user in the pack
+    'folder-user': Icons.people_outline_rounded,
     'bell': Icons.notifications_outlined,
     'eye': Icons.visibility_outlined,
     'eye-slash': Icons.visibility_off_outlined,
