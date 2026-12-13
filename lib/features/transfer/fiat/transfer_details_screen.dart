@@ -32,6 +32,15 @@ class _TransferDetailsScreenState extends State<TransferDetailsScreen> {
   FxQuote? _quote;
   bool _loading = true;
 
+  String? _purpose;
+  static const _purposes = [
+    'Family Support',
+    'Education',
+    'Medical Support',
+    'Business Payment',
+    'Savings / Investment',
+  ];
+
   @override
   void initState() {
     super.initState();
@@ -132,6 +141,37 @@ class _TransferDetailsScreenState extends State<TransferDetailsScreen> {
                     const SizedBox(height: 18),
                     const FieldLabel('Amount you send'),
                     _amountRow(),
+                    const SizedBox(height: 18),
+                    const FieldLabel('Purpose of transfer'),
+                    const SizedBox(height: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      decoration: BoxDecoration(
+                        color: AppColors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppColors.divider),
+                      ),
+                      child: DropdownButtonHideUnderline(
+                        child: DropdownButton<String>(
+                          value: _purpose,
+                          isExpanded: true,
+                          hint: const Text(
+                            'Select Purpose of Transfer',
+                            style: TextStyle(
+                              color: AppColors.textGrey,
+                              fontSize: 14,
+                            ),
+                          ),
+                          icon: const AppIcon('chevron-down',
+                              size: 20, color: AppColors.textGrey),
+                          items: _purposes
+                              .map((p) =>
+                                  DropdownMenuItem(value: p, child: Text(p)))
+                              .toList(),
+                          onChanged: (v) => setState(() => _purpose = v),
+                        ),
+                      ),
+                    ),
                     const SizedBox(height: 22),
                     const SectionTitle('Transfer breakdown'),
                     const SizedBox(height: 10),
