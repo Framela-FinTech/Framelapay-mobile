@@ -50,7 +50,8 @@ class _FxQuoteScreenState extends State<FxQuoteScreen> {
     final t = widget.transfer;
     switch (t.method) {
       case TransferMethod.bank:
-        Navigator.pushNamed(context, AppRoutes.bankRedirect, arguments: t);
+        Navigator.pushNamed(context, AppRoutes.fiatReviewTransfer,
+            arguments: t);
         break;
       case TransferMethod.card:
         Navigator.pushNamed(context, AppRoutes.payWithCard, arguments: t);

@@ -736,8 +736,14 @@ class AppRoutes {
         final transfer = settings.arguments as FiatTransfer;
         return _page(BankRedirectScreen(transfer: transfer));
       case bankPaymentInstruction:
-        final transfer = settings.arguments as FiatTransfer;
-        return _page(PaymentInstructionScreen(transfer: transfer));
+        final args = settings.arguments;
+        if (args is ({FiatTransfer transfer, bool afterRedirect})) {
+          return _page(PaymentInstructionScreen(
+            transfer: args.transfer,
+            afterRedirect: args.afterRedirect,
+          ));
+        }
+        return _page(PaymentInstructionScreen(transfer: args as FiatTransfer));
 
       case payWithCard:
         final transfer = settings.arguments as FiatTransfer;

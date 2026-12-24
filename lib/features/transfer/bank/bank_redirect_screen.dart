@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/routes/app_routes.dart';
@@ -16,18 +17,26 @@ class BankRedirectScreen extends StatefulWidget {
 }
 
 class _BankRedirectScreenState extends State<BankRedirectScreen> {
+  Timer? _timer;
+
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(seconds: 3), () {
+    _timer = Timer(const Duration(seconds: 3), () {
       if (mounted) {
         Navigator.pushReplacementNamed(
           context,
           AppRoutes.bankPaymentInstruction,
-          arguments: widget.transfer,
+          arguments: (transfer: widget.transfer, afterRedirect: true),
         );
       }
     });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
   }
 
   @override

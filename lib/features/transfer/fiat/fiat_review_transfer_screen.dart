@@ -4,6 +4,7 @@ import '../../../core/routes/app_routes.dart';
 import '../../../data/models/fiat_transfer.dart';
 import '../../../data/models/processing_step.dart';
 import '../../../data/models/transfer_auth_flow.dart';
+import '../../../data/models/transfer_method.dart';
 import 'widgets/fiat_form_widgets.dart';
 
 /// Screen 11 — shared review step for all fiat flows. "Confirm Transfer"
@@ -134,11 +135,21 @@ class FiatReviewTransferScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
               child: PrimaryButton(
                 'Confirm Transfer',
-                onPressed: () => Navigator.pushNamed(
-                  context,
-                  AppRoutes.verifyFingerprint,
-                  arguments: _authFlow(),
-                ),
+                onPressed: () {
+                  if (t.method == TransferMethod.bank) {
+                    Navigator.pushNamed(
+                      context,
+                      AppRoutes.bankPaymentInstruction,
+                      arguments: t,
+                    );
+                  } else {
+                    Navigator.pushNamed(
+                      context,
+                      AppRoutes.verifyFingerprint,
+                      arguments: _authFlow(),
+                    );
+                  }
+                },
               ),
             ),
           ],

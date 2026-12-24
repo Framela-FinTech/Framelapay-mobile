@@ -4,6 +4,8 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../data/models/fiat_transfer.dart';
+import '../../../data/models/processing_step.dart';
+import '../../../data/models/transfer_auth_flow.dart';
 import '../../../data/repositories/collection_account_repository.dart';
 import '../fiat/widgets/fiat_form_widgets.dart';
 
@@ -13,7 +15,12 @@ import '../fiat/widgets/fiat_form_widgets.dart';
 /// payment reference is per-transfer (it is the transaction id).
 class PaymentInstructionScreen extends StatefulWidget {
   final FiatTransfer transfer;
-  const PaymentInstructionScreen({super.key, required this.transfer});
+  final bool afterRedirect;
+  const PaymentInstructionScreen({
+    super.key,
+    required this.transfer,
+    this.afterRedirect = false,
+  });
 
   @override
   State<PaymentInstructionScreen> createState() =>
@@ -96,12 +103,56 @@ class _PaymentInstructionScreenState extends State<PaymentInstructionScreen> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
                     child: PrimaryButton(
-                      "I've Made the Transfer",
-                      onPressed: () => Navigator.pushNamed(
-                        context,
-                        AppRoutes.fiatReviewTransfer,
-                        arguments: t,
-                      ),
+                      widget.afterRedirect
+                          ? "I've Made the Transfer"
+                          : 'Proceed to Make Transfer',
+                      onPressed: () {
+                        if (widget.afterRedirect) {
+                          final country = t.beneficiary?.country ?? 'Recipient';
+                          Navigator.pushNamed(
+                            context,
+                            AppRoutes.processingTransfer,
+                            arguments: TransferAuthFlow(
+                              completionRoute: AppRoutes.transferCompleted,
+                              completionArgs: t,
+                              processingSteps: [
+                                const ProcessingStep(
+                                    title: 'Transfer initiated',
+                                    time: '10:41 AM',
+                                    subtitle: 'Your transfer has been created',
+                                    done: true),
+                                const ProcessingStep(
+                                    title: 'Payment received',
+                                    time: '10:42 AM',
+                                    subtitle: 'We have received your payment',
+                                    done: true),
+                                const ProcessingStep(
+                                    title: 'Compliance checks',
+                                    time: '10:43 AM',
+                                    subtitle:
+                                        'We are verifying your transaction',
+                                    done: true),
+                                const ProcessingStep(
+                                    title: 'FX processing',
+                                    subtitle: 'Converting your funds'),
+                                ProcessingStep(
+                                    title: '$country payout',
+                                    subtitle: "Sending to recipient's bank"),
+                                const ProcessingStep(
+                                    title: 'Completed',
+                                    subtitle:
+                                        'Transfer will be completed soon'),
+                              ],
+                            ),
+                          );
+                        } else {
+                          Navigator.pushNamed(
+                            context,
+                            AppRoutes.bankRedirect,
+                            arguments: t,
+                          );
+                        }
+                      },
                     ),
                   ),
                 ],
