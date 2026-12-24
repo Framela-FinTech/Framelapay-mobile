@@ -19,6 +19,7 @@ import 'package:framela/data/models/fiat_beneficiary.dart';
 import 'package:framela/features/profile/beneficiaries/add_beneficiary_screen.dart';
 import 'package:framela/features/auth/forgot_password_screens.dart';
 import 'package:framela/features/auth/login_screen.dart';
+import 'package:framela/features/crypto/crypto_buy_sell_screens.dart';
 import 'package:framela/features/profile/security/transaction_pin_screens.dart';
 import 'package:framela/features/profile/help/help_support_screens.dart';
 import 'package:framela/features/restriction/notification_message_screen.dart';
@@ -331,6 +332,12 @@ void main() {
     'Support Ticket Submitted': const SupportTicketSubmittedScreen(),
     'Login Screen': const LoginScreen(),
     'Enter Login Passcode': const EnterLoginPasscodeScreen(),
+    'Crypto Hub': const CryptoHubScreen(),
+    'Crypto Receiving Wallet': const CryptoReceivingWalletScreen(),
+    'Crypto Review Purchase': const CryptoReviewPurchaseScreen(),
+    'Crypto Purchase Completed': const CryptoPurchaseCompletedScreen(),
+    'Crypto Send Deposit': const CryptoSendDepositScreen(),
+    'Crypto Review Sale': const CryptoReviewSaleScreen(),
   };
 
   screens.forEach((name, screen) {
