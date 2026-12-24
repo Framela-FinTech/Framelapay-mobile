@@ -63,7 +63,49 @@ class _SelectRecipientScreenState extends State<SelectRecipientScreen> {
     final visible = _visible;
     return Scaffold(
       backgroundColor: AppColors.pageGrey,
-      appBar: whiteAppBar('Select Recipient'),
+      appBar: AppBar(
+        backgroundColor: AppColors.white,
+        elevation: 0,
+        leading: const BackButton(color: AppColors.primaryDark),
+        title: const Text(
+          'Select Recipient',
+          style: TextStyle(
+            color: AppColors.primaryDark,
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 16, top: 10, bottom: 10),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(20),
+              onTap: () => Navigator.pushNamed(
+                context,
+                AppRoutes.fiatAddRecipientShort,
+                arguments: widget.transfer,
+              ),
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                decoration: BoxDecoration(
+                  color: AppColors.inputFill,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                alignment: Alignment.center,
+                child: const Text(
+                  '+ Add',
+                  style: TextStyle(
+                    color: AppColors.primaryDark,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: _loading
             ? const Center(child: CircularProgressIndicator())
