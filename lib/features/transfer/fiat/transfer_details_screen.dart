@@ -25,6 +25,7 @@ class _TransferDetailsScreenState extends State<TransferDetailsScreen> {
   final FxRepository _fxRepo = MockFxRepository();
   final TextEditingController _amountController =
       TextEditingController(text: '500.00');
+  final TextEditingController _customPurposeController = TextEditingController();
 
   List<TransferCountry> _countries = [];
   TransferCountry? _destination; // send side
@@ -38,7 +39,9 @@ class _TransferDetailsScreenState extends State<TransferDetailsScreen> {
     'Education',
     'Medical Support',
     'Business Payment',
+    'Buying property',
     'Savings / Investment',
+    'Other',
   ];
 
   @override
@@ -50,6 +53,7 @@ class _TransferDetailsScreenState extends State<TransferDetailsScreen> {
   @override
   void dispose() {
     _amountController.dispose();
+    _customPurposeController.dispose();
     super.dispose();
   }
 
@@ -172,6 +176,29 @@ class _TransferDetailsScreenState extends State<TransferDetailsScreen> {
                         ),
                       ),
                     ),
+                    if (_purpose == 'Other' || _purpose == 'Buying property') ...[
+                      const SizedBox(height: 12),
+                      TextField(
+                        controller: _customPurposeController,
+                        decoration: InputDecoration(
+                          hintText: 'Please specify the purpose of this transfer',
+                          filled: true,
+                          fillColor: AppColors.white,
+                          contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 14, vertical: 14),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide:
+                                const BorderSide(color: AppColors.divider),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide:
+                                const BorderSide(color: AppColors.divider),
+                          ),
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 22),
                     const SectionTitle('Transfer breakdown'),
                     const SizedBox(height: 10),
